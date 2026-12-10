@@ -287,7 +287,7 @@ a.pol:hover .watch,a.film:hover .watch{text-decoration:underline;text-underline-
 <div><span class="kicker" style="color: #FFD84D">Game art · Pixel art</span>
 <h3 class="silk" style="margin: 10px 0 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1; color: #FFF6EE">Stream Raiders</h3>
 <span class="hand" style="display: inline-block; margin-top: 12px; font-size: 22px; color: #FFD84D; transform: rotate(-2deg)">they move!</span></div>
-<div style="display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 22px; font-size: 16px; line-height: 1.5; padding-top: 6px"><b>Role</b><span>Character designer &amp; animator</span><b>Studio</b><span><span>Ravegan</span></span><b>Work</b><span>Designed and animated character sprites</span><b>Disciplines</b><span>Pixel art · Character design · Sprite animation</span></div>
+<div style="display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 22px; font-size: 16px; line-height: 1.5; padding-top: 6px"><b>Role</b><span>Character designer &amp; animator</span><b>Studio</b><span><span>Ravegan</span></span><b>Work</b><span>Designed and animated character sprites</span></div>
 </div>
 <div class="sr-wrap"><div class="sr-row" style="margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
 <div class="step" style="width: 128px; height: 128px; flex: none; background: #000; display: flex; align-items: center; justify-content: center"><img loading="lazy" style="width: 96px; height: 96px; image-rendering: pixelated; display: block; --w2: 64px; --h2: 64px" src="images/63-animated-robot-sprite.gif" alt="Animated robot sprite"></div>
@@ -439,7 +439,7 @@ body.vp-open{overflow:hidden}
 #stickynav nav a.on{border-color:#FFD84D;color:#FFD84D}
 #stickynav .sh{display:none}
 #stickynav nav a.silk{padding:4px 10px!important;font-size:12px!important}
-@media (max-width:700px){#stickynav{padding-left:12px!important;padding-right:12px!important}#stickynav .sn-logo{display:none}#stickynav nav{margin-left:0;gap:4px 13px!important;font-size:13px!important}#stickynav nav a.silk{padding:3px 7px!important;font-size:11px!important}#stickynav .ln{display:none}#stickynav .sh{display:inline}}
+@media (max-width:700px){#stickynav{padding-left:12px!important;padding-right:12px!important}#stickynav .sn-logo{display:none}#stickynav nav{margin-left:0;flex:1 1 auto;min-width:0;justify-content:space-between;gap:4px 8px!important;font-size:12.5px!important}#stickynav nav a.silk{padding:2px 6px!important;font-size:10px!important;flex:none}#stickynav .ln{display:none}#stickynav .sh{display:inline}}
 @media (prefers-reduced-motion:reduce){#stickynav{transition:none}}
 </style>
 <script>
@@ -548,8 +548,15 @@ b.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavi
   #top .hand.mob-only{font-size:14px!important;margin-left:6px!important}
   #game-art>div[style*="repeat(12"]{gap:64px!important}
   #pixel .pg span.hand{display:none!important}
-  #characters figure:has(img[alt^="Expression sketch"]){z-index:3}
-  #characters img[alt^="Expression sketch"] + figcaption{top:280px!important;left:-27px!important;bottom:auto!important}
+  #game-art>div[style*="repeat(12"]{gap:48px!important}
+  #game-art>div[style*="repeat(12"]>figure{margin:0!important;height:auto!important;align-self:start!important}
+  img[alt^="Anime girl with a lollipop"]+figcaption,img[alt^="Expression sketch"]+figcaption,img[alt^="Sketches of a girl and her living hat"]+figcaption{display:none!important}
+  #illustration #digital,#illustration #characters .pg{gap:40px 18px!important}
+  #characters .pg+.pg{margin-top:40px!important}
+  #pixel .step:has(img[alt^="Wanderer"]),#pixel .step:has(img[alt^="Neon street"]){aspect-ratio:1172/1500!important;height:auto!important}
+  #pixel .step:has(img[alt^="Wanderer"]) img,#pixel .step:has(img[alt^="Neon street"]) img{height:100%!important;object-fit:cover}
+  .sr-row img[alt^="Animated chubby cat"]{width:41px!important;height:40px!important}
+  #hi span.hand[style*="border-radius: 50%"]{font-size:12px!important;padding:10px!important;box-sizing:border-box}
   #game-art{display:flex;flex-direction:column}
   #game-art>.fg{order:9;margin:44px 0 0!important}
   #game-art .pg8{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important}
