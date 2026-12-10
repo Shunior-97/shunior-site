@@ -412,6 +412,17 @@ body.vp-open{overflow:hidden}
   }
   function close(){frame.innerHTML='';dlg.hidden=true;document.body.classList.remove('vp-open');if(last)last.focus();}
   document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0)return;
+    var v=embed(a.href);
+    if(v&&!a.closest('footer')){e.preventDefault();open(v,a);}
+  });
+  dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.closest('.vp-close'))close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!dlg.hidden)close();});
+  // other outside links open in a new tab so visitors keep the portfolio open
+  document.querySelectorAll('a[href^="http"]').forEach(function(a){if(!embed(a.href)||a.closest('footer')){a.target='_blank';a.rel='noopener';}});
+})();
+</script>
 
 </body>
 </html>
