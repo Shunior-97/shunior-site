@@ -110,7 +110,7 @@ a.pol:hover .watch,a.film:hover .watch{text-decoration:underline;text-underline-
 </div>
 <div style="background: #1C1426; color: #FFF6EE"><section id="motion" style="max-width: 1320px; margin: 0 auto; padding: 72px clamp(20px, 4vw, 48px) 120px">
 <div style="display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: flex-end; justify-content: space-between; margin-bottom: 48px">
-<div style="position: relative"><span class="silk" style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #FF7AB6; margin-bottom: 14px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #FF3B5C"></span>REC</span><h2 style="color: #FFF6EE">Motion &amp; video</h2><svg class="draw" aria-hidden="true" width="300" height="20" viewBox="0 0 300 20" style="display: block; margin-top: 6px; max-width: 100%"><path d="M3 12 C 60 2, 120 18, 180 8 S 270 6, 297 12" stroke="#FFD84D" stroke-width="5" fill="none" stroke-linecap="round"></path></svg></div>
+<div style="position: relative"><span class="silk" style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #FF7AB6; margin-bottom: 14px"><span class="rec-dot" style="width: 10px; height: 10px; border-radius: 50%; background: #FF3B5C"></span>REC</span><h2 style="color: #FFF6EE">Motion &amp; video</h2><svg class="draw" aria-hidden="true" width="300" height="20" viewBox="0 0 300 20" style="display: block; margin-top: 6px; max-width: 100%"><path d="M3 12 C 60 2, 120 18, 180 8 S 270 6, 297 12" stroke="#FFD84D" stroke-width="5" fill="none" stroke-linecap="round"></path></svg></div>
 <p style="margin: 0; max-width: 470px; font-size: 18px; line-height: 1.55">From branded content and campaign films to animated music videos and game assets, I work across motion graphics, video editing and visual storytelling, for different formats, audiences and industries.</p>
 </div>
 <div class="fg" style="display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 56px; align-items: start">
@@ -500,6 +500,11 @@ function u(){tick=false;var on=scrollY>Math.max(500,innerHeight*0.7);b.classList
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(u);}},{passive:true});addEventListener('resize',u);u();
 b.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});})();
 </script>
+<style>
+.rec-dot{animation:recblink 1.2s steps(1,end) infinite}
+@keyframes recblink{0%{opacity:1}50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.rec-dot{animation:none}}
+</style>
 
 </body>
 </html>
