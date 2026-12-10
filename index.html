@@ -485,7 +485,9 @@ body.vp-open{overflow:hidden}
 <style>
 #totop{position:fixed;right:clamp(10px,2.4vw,24px);bottom:clamp(10px,2.4vw,24px);z-index:901;width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:#FFF6EE;opacity:0;pointer-events:none;transition:opacity .25s,color .35s,translate .15s}
 #totop.show{opacity:1;pointer-events:auto}
+#totop svg{filter:drop-shadow(0 0 2px rgba(43,23,71,.55))}
 #totop.on-light{color:#2B1747}
+#totop.on-light svg{filter:drop-shadow(0 0 2px rgba(255,246,238,.7))}
 #totop:hover{translate:0 -3px;text-decoration:none}
 @media (prefers-reduced-motion:reduce){#totop{transition:none}}
 </style>
