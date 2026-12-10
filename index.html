@@ -453,7 +453,8 @@ body.vp-open{overflow:hidden}
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('translate' in document.documentElement.style))return;
   var items=[];
   function add(sel,speed){[].forEach.call(document.querySelectorAll(sel),function(el){items.push({el:el,s:speed});});}
-  add('.hero-pf',-0.06);add('.deco',0.18);add('.sticker',0.12);add('section h2',0.05);
+  add('.hero-pf',-0.06);add('.deco:not(.draw):not(.pop)',0.18);add('.sticker',0.12);
+  items=items.filter(function(it){return !it.el.closest('#about')&&!it.el.closest('h2');});
   var ticking=false;
   function frame(){ticking=false;if(innerWidth<700){items.forEach(function(it){it.el.style.translate='';});return;}
     var vh=innerHeight;items.forEach(function(it){var r=it.el.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)return;var d=(r.top+r.height/2-vh/2);it.el.style.translate='0 '+(-d*it.s).toFixed(1)+'px';});}
@@ -479,6 +480,19 @@ body.vp-open{overflow:hidden}
     if(t.__p){t.__p.style.strokeDashoffset=0;}else{t.classList.add('in');}});},{rootMargin:'0px 0px -15% 0px'});
   draws.forEach(function(p){p.ownerSVGElement.__p=p;io.observe(p.ownerSVGElement)});pops.forEach(function(e){io.observe(e)});
 })();
+</script>
+<a href="#top" id="totop" aria-label="Back to top" tabindex="-1"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#2B1747" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+<style>
+#totop{position:fixed;right:clamp(14px,3vw,28px);bottom:clamp(14px,3vw,28px);z-index:901;width:52px;height:52px;border-radius:50%;background:#FF7AB6;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px #2B1747;opacity:0;scale:.6;pointer-events:none;transition:opacity .2s,scale .2s,translate .15s}
+#totop.show{opacity:1;scale:1;pointer-events:auto}
+#totop:hover{translate:0 -3px;text-decoration:none}
+@media (prefers-reduced-motion:reduce){#totop{transition:none}}
+</style>
+<script>
+(function(){var b=document.getElementById('totop');
+function u(){var on=scrollY>Math.max(500,innerHeight*0.7);b.classList.toggle('show',on);b.tabIndex=on?0:-1;}
+addEventListener('scroll',u,{passive:true});u();
+b.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});})();
 </script>
 
 </body>
