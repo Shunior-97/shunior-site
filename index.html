@@ -266,7 +266,7 @@ a.pol:hover .watch,a.film:hover .watch{text-decoration:underline;text-underline-
 <figure class="step" style="margin: 0; background: #2E3278; aspect-ratio: 16 / 9"><img loading="lazy" class="px" style="height: 100%; object-fit: cover" src="images/52-desert-planets-pixel-art.png" alt="Desert planets, pixel art"></figure>
 <figure class="step" style="margin: 0; background: #2E3278; aspect-ratio: 16 / 9"><video class="px" style="height: 100%; object-fit: cover" src="images/53-desert-night-travelers-animated-pixel.mp4" poster="images/53-desert-night-travelers-animated-pixel.webp" autoplay muted loop playsinline preload="metadata" aria-label="Desert night travelers, animated, pixel art"></video></figure>
 </div>
-<div style="grid-column: span 4; position: relative"><figure class="step" style="margin: 0; background: #2E3278; height: 100%"><img loading="lazy" class="px" style="height: 100%; object-fit: cover" src="images/54-girl-on-a-balcony-at.gif" alt="Girl on a balcony at night, animated, pixel art"></figure><span class="hand" style="position: absolute; left: -18px; bottom: -6px; background: #FFD84D; color: #2B1747; padding: 4px 14px; font-size: 20px; transform: rotate(-3deg)">Late-night</span>
+<div style="grid-column: span 4; position: relative"><figure class="step" style="margin: 0; background: #2E3278; height: 100%"><video class="px" style="height: 100%; object-fit: cover" src="images/54-girl-on-a-balcony-at.mp4" poster="images/54-girl-on-a-balcony-at.webp" autoplay muted loop playsinline preload="metadata" aria-label="Girl on a balcony at night, animated, pixel art"></video></figure><span class="hand" style="position: absolute; left: -18px; bottom: -6px; background: #FFD84D; color: #2B1747; padding: 4px 14px; font-size: 20px; transform: rotate(-3deg)">Late-night</span>
 </div>
 <div style="grid-column: span 4"><figure class="step" style="margin: 0; background: #2E3278; aspect-ratio: 1 / 1"><img loading="lazy" class="px" style="height: 100%; object-fit: cover" src="images/55-music-room-pixel-art.png" alt="Music room, pixel art"></figure>
 </div>
@@ -305,7 +305,7 @@ a.pol:hover .watch,a.film:hover .watch{text-decoration:underline;text-underline-
 </div>
 <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 16px">
 <figure class="step" style="margin: 0; flex: 1205 1 300px; aspect-ratio: 1205 / 455; background: #8A8A8A"><img loading="lazy" class="px" style="height: 100%; object-fit: contain" src="images/71-animated-sprite-sheet-of-a.gif" alt="Animated sprite sheet of a hooded character"></figure>
-<figure class="step" style="margin: 0; flex: 851 1 300px; aspect-ratio: 1205 / 645; background: #8A8A8A"><img loading="lazy" class="px" style="height: 100%; object-fit: contain" src="images/72-animated-slime-enemies-sprite-sheet.gif" alt="Animated slime enemies sprite sheet"></figure>
+<figure class="step" style="margin: 0; flex: 851 1 300px; aspect-ratio: 1205 / 645; background: #8A8A8A"><video class="px" style="height: 100%; object-fit: contain" src="images/72-animated-slime-enemies-sprite-sheet.mp4" poster="images/72-animated-slime-enemies-sprite-sheet.webp" autoplay muted loop playsinline preload="metadata" aria-label="Animated slime enemies sprite sheet"></video></figure>
 </div>
 </div>
 </section>
@@ -441,6 +441,15 @@ body.vp-open{overflow:hidden}
 #stickynav nav a.silk{padding:4px 10px!important;font-size:12px!important}
 @media (max-width:700px){#stickynav{padding-left:12px!important;padding-right:12px!important}#stickynav .sn-logo{display:none}#stickynav nav{margin-left:0;flex:1 1 auto;min-width:0;justify-content:space-between;gap:4px 8px!important;font-size:12.5px!important}#stickynav nav a.silk{padding:2px 6px!important;font-size:10px!important;flex:none}#stickynav .ln{display:none}#stickynav .sh{display:inline}}
 @media (prefers-reduced-motion:reduce){#stickynav{transition:none}}
+
+/* frames: one soft colour per section, neutral tape */
+.pol::before{background:#FFFFFF!important}
+#top .pol::before,#motion .pol::before{background:#FFDCEB!important}
+#game-art .pol::before{background:#FFEFB8!important}
+#digital .pol::before{background:#E6DEFF!important}
+#characters .pol::before{background:#D6F0F2!important}
+[id="3d"] .pol::before{background:#FFE2CF!important}
+.tape{background-color:#E6D8C3!important;opacity:.92!important}
 </style>
 <script>
 (function(){
